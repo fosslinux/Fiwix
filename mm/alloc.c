@@ -45,6 +45,15 @@ unsigned int kmalloc(__size_t size)
 	return 0;
 }
 
+unsigned int kcalloc(__size_t size) {
+	unsigned int mem = kmalloc(size);
+	if(!mem) {
+		return mem;
+	}
+	memset_b((void *)mem, 0, size);
+	return mem;
+}
+
 void kfree(unsigned int addr)
 {
 	struct page *pg;
