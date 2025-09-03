@@ -38,6 +38,7 @@ void memcpy_l(void *, const void *, unsigned int);
 void memset_b(void *, unsigned char, unsigned int);
 void memset_w(void *, unsigned short int, unsigned int);
 void memset_l(void *, unsigned int, unsigned int);
-void *memmove(void *dest, void const *src, int count);
+void *memmove(void *, void const *, int);
+int memcmp_b(void *, void *, unsigned int);
 
 #endif /* _INCLUDE_STRING_H */

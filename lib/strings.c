@@ -295,3 +295,16 @@ void *memmove(void *dest, void const *src, int count)
 	}
 	return dest;
 }
+
+int memcmp_b(const void *va, const void *vb, unsigned int count)
+{
+	const char *a = va;
+	const char *b = vb;
+	int i;
+	for(i = 0; i < count; i++) {
+		if(a[i] != b[i]) {
+			return a[i] - b[i];
+		}
+	}
+	return 0;
+}
