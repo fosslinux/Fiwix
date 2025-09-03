@@ -1,14 +1,12 @@
+#ifndef SYS_ARCH_H
+#define SYS_ARCH_H
+
 #include <lwip/err.h>
+#include <lwip/sys.h>
 #include <fiwix/sleep.h>
 
 /* We make a semaphore a pointer to a resource to make valid handling easier. */
 typedef struct resource *sys_sem_t;
-err_t sys_sem_new(sys_sem_t *, u8_t count);
-void sys_sem_signal(sys_sem_t *);
-u32_t sys_arch_sem_wait(sys_sem_t *, u32_t timeout);
-void sys_sem_free(sys_sem_t *);
-int sys_sem_valid(sys_sem_t *);
-void sys_sem_set_invalid(sys_sem_t *);
 
 struct mail {
 	void *msg;
@@ -30,17 +28,9 @@ typedef struct mailbox {
 	int valid;
 } *sys_mbox_t;
 
-err_t sys_mbox_new (sys_mbox_t *mbox, int size);
-void sys_mbox_post (sys_mbox_t *mbox, void *msg);
-err_t sys_mbox_trypost (sys_mbox_t *mbox, void *msg);
-err_t sys_mbox_trypost_fromisr (sys_mbox_t *mbox, void *msg);
-u32_t sys_arch_mbox_fetch (sys_mbox_t *mbox, void **msg, u32_t timeout);
-u32_t sys_arch_mbox_tryfetch (sys_mbox_t *mbox, void **msg);
-void sys_mbox_free (sys_mbox_t *mbox);
-int sys_mbox_valid (sys_mbox_t *mbox);
-void sys_mbox_set_invalid (sys_mbox_t *mbox);
-
-void sys_msleep(u32_t ms);
 typedef struct proc *sys_thread_t;
-sys_thread_t sys_thread_new();
-void sys_init(void);
+
+typedef int sys_prot_t; /* not actually used */
+struct resource protect_lk;
+
+#endif

@@ -5,6 +5,7 @@
 #include <fiwix/timer.h>
 #include <fiwix/asm.h>
 #include <fiwix/sched.h>
+#include <fiwix/kernel.h>
 
 #define MS_TO_TICKS(ms) ((ms) * 1000 / TICK)
 
@@ -268,4 +269,25 @@ sys_thread_t sys_thread_new(const char *name, lwip_thread_fn thread, void *arg,
 
 void sys_init(void) {
 	/* No work */
+}
+
+/* TIME */
+
+u32_t sys_now(void)
+{
+	/* Based on gettimeofday syscall */
+	return ((kstat.ticks % HZ) * 1000) / HZ;
+}
+
+/* CRITICAL SECTIONS */
+
+int sys_arch_protect(void)
+{
+	lock_resource(&protect_lk);
+	return 0;
+}
+
+void sys_arch_unprotect(sys_prot_t lev)
+{
+	unlock_resource(&protect_lk);
 }
