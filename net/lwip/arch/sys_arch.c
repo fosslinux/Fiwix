@@ -265,3 +265,7 @@ sys_thread_t sys_thread_new(const char *name, lwip_thread_fn thread, void *arg,
 	/* This cast is fine, a int is the same size as a void * */
 	return kernel_process_arg(name, (int (*)(void *))thread, arg);
 }
+
+void sys_init(void) {
+	/* No work */
+}
