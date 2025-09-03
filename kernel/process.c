@@ -275,7 +275,7 @@ struct proc *get_proc_by_pid(__pid_t pid)
 
 struct proc *kernel_process(const char *name, int (*fn)(void))
 {
-	kernel_process_arg(name, fn, NULL);
+	return kernel_process_arg(name, (int (*)(void *))fn, NULL);
 }
 
 struct proc *kernel_process_arg(const char *name, int (*fn)(void *), void *arg)
