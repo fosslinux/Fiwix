@@ -259,3 +259,9 @@ void sys_msleep(u32_t ms)
 	sleep(&sys_msleep, PROC_UNINTERRUPTIBLE);
 	RESTORE_FLAGS(flags);
 }
+
+sys_thread_t sys_thread_new(const char *name, lwip_thread_fn thread, void *arg,
+                    int stacksize, int prio) {
+	/* This cast is fine, a int is the same size as a void * */
+	return kernel_process_arg(name, (int (*)(void *))thread, arg);
+}

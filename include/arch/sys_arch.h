@@ -41,3 +41,5 @@ int sys_mbox_valid (sys_mbox_t *mbox);
 void sys_mbox_set_invalid (sys_mbox_t *mbox);
 
 void sys_msleep(u32_t ms);
+typedef struct proc *sys_thread_t;
+sys_thread_t sys_thread_new()
