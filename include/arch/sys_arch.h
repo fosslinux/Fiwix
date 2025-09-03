@@ -2,8 +2,8 @@
 #define SYS_ARCH_H
 
 #include <lwip/err.h>
-#include <lwip/sys.h>
 #include <fiwix/sleep.h>
+#include <fiwix/rand.h>
 
 /* We make a semaphore a pointer to a resource to make valid handling easier. */
 typedef struct resource *sys_sem_t;
