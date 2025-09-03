@@ -39,3 +39,5 @@ u32_t sys_arch_mbox_tryfetch (sys_mbox_t *mbox, void **msg);
 void sys_mbox_free (sys_mbox_t *mbox);
 int sys_mbox_valid (sys_mbox_t *mbox);
 void sys_mbox_set_invalid (sys_mbox_t *mbox);
+
+void sys_msleep(u32_t ms);

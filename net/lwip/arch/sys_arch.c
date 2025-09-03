@@ -3,6 +3,10 @@
 #include <fiwix/mm.h>
 #include <fiwix/string.h>
 #include <fiwix/timer.h>
+#include <fiwix/asm.h>
+#include <fiwix/sched.h>
+
+#define MS_TO_TICKS(ms) ((ms) * 1000 / TICK)
 
 /* SEMAPHORES */
 
@@ -29,10 +33,7 @@ void sys_sem_signal(sys_sem_t *sem)
 
 u32_t sys_arch_sem_wait(sys_sem_t *sem, u32_t timeout)
 {
-	/* timeout is in ms, TICK is in us */
-	u32_t ticks = timeout * 1000 / TICK;
-
-	return lock_resource_timeout(*sem, ticks) ? SYS_ARCH_TIMEOUT : 0;
+	return lock_resource_timeout(*sem, MS_TO_TICKS(timeout)) ? SYS_ARCH_TIMEOUT : 0;
 }
 
 void sys_sem_free(sys_sem_t *sem)
@@ -144,8 +145,7 @@ u32_t sys_arch_mbox_fetch(sys_mbox_t *mbox_ptr, void **msg, u32_t timeout)
 	unlock_resource(&mbox->intention_lock);
 
 	/* timeout is in ms, TICK is in us */
-	u32_t ticks = timeout * 1000 / TICK;
-	if(lock_resource_timeout(&mbox->empty, ticks)) {
+	if(lock_resource_timeout(&mbox->empty, MS_TO_TICKS(timeout))) {
 		return SYS_ARCH_TIMEOUT;
 	}
 
@@ -246,4 +246,16 @@ static void *mbox_dofetch(sys_mbox_t mbox, int acquire_lock)
 
 	kfree((unsigned int)old_head);
 	return msg;
+}
+
+/* MISC */
+
+void sys_msleep(u32_t ms)
+{
+	unsigned int flags;
+	/* see kernel/syscalls/nanosleep.c */
+	SAVE_FLAGS(flags); CLI();
+	current->timeout = MS_TO_TICKS(ms);
+	sleep(&sys_msleep, PROC_UNINTERRUPTIBLE);
+	RESTORE_FLAGS(flags);
 }
