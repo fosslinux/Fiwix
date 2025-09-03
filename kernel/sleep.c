@@ -205,31 +205,20 @@ void lock_resource(struct resource *resource)
 	RESTORE_FLAGS(flags);
 }
 
-/* Timeout is in ticks */
-struct timeout_state {
-	struct proc *proc;
-	int timeout_reached;
-};
-static void lock_resource_timed_out(struct timeout_state *);
-
 /* returns whether timed out or not */
 int lock_resource_timeout(struct resource *resource, unsigned int timeout)
 {
 	unsigned int flags;
-	struct timeout_state timeout_s = {current, 0};
-	/* This is okay, a pointer is basically an unsigned int */
-	struct callout_req timeout_callout = {
-		(void (*)(unsigned int)) lock_resource_timed_out, (unsigned int)&timeout_s,
-	};
-	add_callout(&timeout_callout, timeout);
 
 	for(;;) {
 		SAVE_FLAGS(flags); CLI();
-		if(resource->locked && !timeout_s.timeout_reached) {
+		if(resource->locked && current->timeout != 0) {
 			resource->wanted = 1;
+			current->timeout = timeout;
 			RESTORE_FLAGS(flags);
-			sleep(resource, PROC_UNINTERRUPTIBLE);
-		} else if(timeout_s.timeout_reached) {
+			/* XXX is this ok */
+			sleep(resource, PROC_INTERRUPTIBLE);
+		} else if(current->timeout == 0) {
 			resource->wanted = 0;
 			/* Ensure wanted is set back to 1 if anything else is waiting for it */
 			wakeup(resource);
@@ -241,13 +230,7 @@ int lock_resource_timeout(struct resource *resource, unsigned int timeout)
 	resource->locked = 1;
 	RESTORE_FLAGS(flags);
 
-	return timeout_s.timeout_reached;
-}
-
-static void lock_resource_timed_out(struct timeout_state *s)
-{
-	s->timeout_reached = 1;
-	wakeup_proc(s->proc);
+	return current->timeout == 0;
 }
 
 void unlock_resource(struct resource *resource)
