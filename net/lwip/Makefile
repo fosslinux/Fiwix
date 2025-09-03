@@ -12,5 +12,5 @@ liblwip.a: $(OBJS)
 all: liblwip.a
 
 clean:
-	rm -f *.o liblwip.a
+	rm -f $(OBJS) liblwip.a
 

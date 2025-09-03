@@ -124,7 +124,7 @@
 #include "lwip/tcp.h"
 #include "lwip/mem.h"
 
-#include <string.h>
+#include <fiwix/string.h>
 
 extern const struct altcp_functions altcp_tcp_functions;
 

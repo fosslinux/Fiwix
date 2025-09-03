@@ -48,7 +48,7 @@
 #include "lwip/def.h"
 #include "lwip/netif.h"
 
-#include <string.h>
+#include <fiwix/string.h>
 
 #if LWIP_IPV4
 #include "lwip/ip4_addr.h" /* for ip6addr_aton to handle IPv4-mapped addresses */

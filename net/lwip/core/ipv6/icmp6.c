@@ -55,7 +55,7 @@
 #include "lwip/ip.h"
 #include "lwip/stats.h"
 
-#include <string.h>
+#include <fiwix/string.h>
 
 #if !LWIP_ICMP6_DATASIZE || (LWIP_ICMP6_DATASIZE > (IP6_MIN_MTU_LENGTH - IP6_HLEN - ICMP6_HLEN))
 #undef LWIP_ICMP6_DATASIZE

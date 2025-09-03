@@ -67,7 +67,7 @@
 #include "lwip/etharp.h"
 #include "lwip/prot/autoip.h"
 
-#include <string.h>
+#include <fiwix/string.h>
 
 /**
  * Macro that generates the initial IP address to be tried by AUTOIP.

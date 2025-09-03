@@ -40,7 +40,7 @@
  * or dropping multilink support at all.
  */
 
-#include <string.h>
+#include <fiwix/string.h>
 #include <ctype.h>
 #include <stdlib.h>
 #include <netdb.h>

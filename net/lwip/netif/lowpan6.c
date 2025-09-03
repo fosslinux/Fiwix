@@ -63,7 +63,7 @@
 #include "lwip/snmp.h"
 #include "netif/ieee802154.h"
 
-#include <string.h>
+#include <fiwix/string.h>
 
 #if LWIP_6LOWPAN_802154_HW_CRC
 #define LWIP_6LOWPAN_DO_CALC_CRC(buf, len) 0

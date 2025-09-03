@@ -60,11 +60,10 @@
 #include "lwip/stats.h"
 #include "lwip/err.h"
 
-#include <stdio.h>  /* snprintf */
-#include <string.h>
+#include <fiwix/stdio.h>  /* snprintf */
+#include <fiwix/string.h>
 
 #if MEM_LIBC_MALLOC
-#include <stdlib.h> /* for malloc()/free() */
 #endif
 
 /* This is overridable for tests only... */

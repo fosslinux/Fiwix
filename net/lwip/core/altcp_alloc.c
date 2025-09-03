@@ -51,7 +51,7 @@
 #include "lwip/priv/altcp_priv.h"
 #include "lwip/mem.h"
 
-#include <string.h>
+#include <fiwix/string.h>
 
 #if LWIP_ALTCP_TLS
 

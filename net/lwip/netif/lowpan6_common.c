@@ -58,7 +58,7 @@
 #include "lwip/netif.h"
 #include "lwip/udp.h"
 
-#include <string.h>
+#include <fiwix/string.h>
 
 /* Determine compression mode for unicast address. */
 s8_t

@@ -54,7 +54,7 @@
 #include "netif/lowpan6.h"
 #include "lwip/udp.h"
 #include "lwip/timeouts.h"
-#include <string.h>
+#include <fiwix/string.h>
 
 /** Define this to 1 to loop back TX packets for testing */
 #ifndef ZEPIF_LOOPBACK

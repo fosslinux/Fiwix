@@ -49,7 +49,7 @@
 
 #if 0 /* UNUSED */
 #include <stdio.h>
-#include <string.h>
+#include <fiwix/string.h>
 #endif /* UNUSED */
 
 #include "netif/ppp/ppp_impl.h"

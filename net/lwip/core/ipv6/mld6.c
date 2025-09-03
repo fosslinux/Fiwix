@@ -67,7 +67,7 @@
 #include "lwip/memp.h"
 #include "lwip/stats.h"
 
-#include <string.h>
+#include <fiwix/string.h>
 
 
 /*

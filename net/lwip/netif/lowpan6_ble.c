@@ -80,7 +80,7 @@
 #include "lwip/tcpip.h"
 #include "lwip/snmp.h"
 
-#include <string.h>
+#include <fiwix/string.h>
 
 #if LWIP_6LOWPAN_NUM_CONTEXTS > 0
 /** context memory, containing IPv6 addresses */

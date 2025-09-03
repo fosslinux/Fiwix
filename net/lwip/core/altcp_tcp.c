@@ -53,7 +53,7 @@
 #include "lwip/priv/tcp_priv.h"
 #include "lwip/mem.h"
 
-#include <string.h>
+#include <fiwix/string.h>
 
 #define ALTCP_TCP_ASSERT_CONN(conn) do { \
   LWIP_ASSERT("conn->inner_conn == NULL", (conn)->inner_conn == NULL); \

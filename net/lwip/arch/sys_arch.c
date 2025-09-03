@@ -1,3 +1,4 @@
+#include "fiwix/types.h"
 #include <lwip/sys.h>
 #include <fiwix/sleep.h>
 #include <fiwix/mm.h>
@@ -269,6 +270,13 @@ sys_thread_t sys_thread_new(const char *name, lwip_thread_fn thread, void *arg,
 
 void sys_init(void) {
 	/* No work */
+}
+
+void *calloc(__size_t n, __size_t size)
+{
+	void *mem = (void *)kmalloc(n * size);
+	memset_b(mem, 0, size * n);
+	return mem;
 }
 
 /* TIME */
