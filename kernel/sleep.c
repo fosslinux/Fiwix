@@ -216,8 +216,7 @@ int lock_resource_timeout(struct resource *resource, unsigned int timeout)
 			resource->wanted = 1;
 			current->timeout = timeout;
 			RESTORE_FLAGS(flags);
-			/* XXX is this ok */
-			sleep(resource, PROC_INTERRUPTIBLE);
+			sleep(resource, PROC_UNINTERRUPTIBLE);
 		} else if(current->timeout == 0) {
 			resource->wanted = 0;
 			/* Ensure wanted is set back to 1 if anything else is waiting for it */
