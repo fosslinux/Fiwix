@@ -7,7 +7,7 @@ include Filelists.mk
 OBJS = $(LWIPNOAPPSFILES:.c=.o)
 
 liblwip.a: $(OBJS)
-	$(AR) rcs $@ $<
+	$(AR) rcs $@ $(OBJS)
 
 all: liblwip.a
 
