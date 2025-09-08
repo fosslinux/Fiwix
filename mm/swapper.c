@@ -22,6 +22,7 @@
 #include <fiwix/filesystems.h>
 #include <fiwix/pty.h>
 #include <fiwix/stdio.h>
+#include <lwip/tcpip.h>
 
 /* kswapd continues the kernel initialization */
 int kswapd(void)
@@ -40,6 +41,9 @@ int kswapd(void)
 	ramdisk_init();
 	floppy_init();
 	ata_init();
+
+	/* lwIP */
+	tcpip_init(NULL, NULL);
 
 	/* starting system */
 	mem_stats();
