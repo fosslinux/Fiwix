@@ -272,7 +272,7 @@ void sys_init(void) {
 	/* No work */
 }
 
-void *calloc(__size_t n, __size_t size)
+void *my_calloc(__size_t n, __size_t size)
 {
 	void *mem = (void *)kmalloc(n * size);
 	memset_b(mem, 0, size * n);
