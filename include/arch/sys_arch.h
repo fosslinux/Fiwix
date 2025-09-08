@@ -31,6 +31,6 @@ typedef struct mailbox {
 typedef struct proc *sys_thread_t;
 
 typedef int sys_prot_t; /* not actually used */
-struct resource protect_lk;
+extern struct resource protect_lk;
 
 #endif

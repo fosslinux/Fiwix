@@ -289,6 +289,8 @@ u32_t sys_now(void)
 
 /* CRITICAL SECTIONS */
 
+struct resource protect_lk;
+
 int sys_arch_protect(void)
 {
 	lock_resource(&protect_lk);
