@@ -210,11 +210,11 @@ int lock_resource_timeout(struct resource *resource, unsigned int timeout)
 {
 	unsigned int flags;
 
+	current->timeout = timeout;
 	for(;;) {
 		SAVE_FLAGS(flags); CLI();
 		if(resource->locked && current->timeout != 0) {
 			resource->wanted = 1;
-			current->timeout = timeout;
 			RESTORE_FLAGS(flags);
 			sleep(resource, PROC_UNINTERRUPTIBLE);
 		} else if(current->timeout == 0) {
