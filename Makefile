@@ -17,7 +17,7 @@ LANG = -std=c89
 CCEXE=gcc
 
 CC = $(CROSS_COMPILE)$(CCEXE) $(ARCH) $(CPU) $(LANG) -D__KERNEL__ $(CONFFLAGS) #-D__DEBUG__
-CFLAGS = -I$(INCLUDE) -O2 -fno-pie -fno-common -ffreestanding -Wall -Wstrict-prototypes #-Wextra -Wno-unused-parameter
+CFLAGS = -I$(INCLUDE) -O2 -fno-pie -fno-common -ffreestanding -Wall -Wstrict-prototypes -nostdinc -ggdb #-Wextra -Wno-unused-parameter
 
 ifeq ($(CCEXE),gcc)
 LD = $(CROSS_COMPILE)ld
@@ -28,7 +28,7 @@ endif
 
 ifeq ($(CCEXE),tcc)
 LD = $(CROSS_COMPILE)$(CCEXE) $(ARCH)
-LDFLAGS = -static -nostdlib -nostdinc
+LDFLAGS = -static -nostdlib
 # If you define CONFIG_VM_SPLIT22 this should be 0x80100000: make CCEXE="tcc" TEXTADDR="0x80100000"
 TEXTADDR = 0xC0100000
 endif
@@ -61,6 +61,7 @@ OBJS = 	kernel/*.o \
 	drivers/pci/*.o \
 	drivers/video/*.o \
 	net/*.o \
+	net/lwip/liblwip.a \
 	lib/*.o
 
 export CC LD CFLAGS LDFLAGS INCLUDE
