@@ -56,4 +56,15 @@ int sockfs_select(struct inode *i, struct fd *f, int flag)
 	s = &i->u.sockfs.sock;
 	return s->ops->select(s, flag);
 }
+
+int sockfs_ioctl(struct inode *i, struct fd *f, int cmd, unsigned int arg)
+{
+	switch(cmd) {
+#ifdef CONFIG_NET_LWIP
+#endif
+		default:
+			return -EINVAL;
+	}
+	return 0;
+}
 #endif /* CONFIG_NET */
