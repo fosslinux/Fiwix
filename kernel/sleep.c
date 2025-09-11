@@ -213,23 +213,26 @@ int lock_resource_timeout(struct resource *resource, unsigned int timeout)
 	current->timeout = timeout;
 	for(;;) {
 		SAVE_FLAGS(flags); CLI();
-		if(resource->locked && current->timeout != 0) {
+		if(resource->locked && current->timeout != 0) { /* locked, not timed out */
 			resource->wanted = 1;
 			RESTORE_FLAGS(flags);
 			sleep(resource, PROC_UNINTERRUPTIBLE);
-		} else if(current->timeout == 0) {
+		} else if(current->timeout == 0) { /* timed out */
 			resource->wanted = 0;
 			/* Ensure wanted is set back to 1 if anything else is waiting for it */
 			wakeup(resource);
-			break;
-		} else {
+			RESTORE_FLAGS(flags);
+			/* Failed to acquire the lock in the timeout */
+			return 1;
+		} else { /* not locked, not timed out */
+			/* Able to go forth and acquire the lock */
 			break;
 		}
 	}
 	resource->locked = 1;
 	RESTORE_FLAGS(flags);
 
-	return current->timeout == 0;
+	return 0;
 }
 
 void unlock_resource(struct resource *resource)
