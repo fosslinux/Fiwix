@@ -7,7 +7,7 @@
 .c.o:
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-OBJS = domains.o socket.o packet.o unix.o
+OBJS = domains.o socket.o packet.o unix.o if.o
 DIRS = lwip
 
 all: $(OBJS)

@@ -7,6 +7,8 @@
  * Distributed under the terms of the Fiwix License.
  */
 
+#ifdef CONFIG_NET_LWIP
+
 #ifndef _FIWIX_NET_IF_H
 #define _FIWIX_NET_IF_H
 
@@ -42,5 +44,38 @@ struct ifreq {
 		char           *ifr_data;
 	} u;
 };
+
+/*
+ * This intermediate layer is primarily motivated by Linux ABI and lwIP having
+ * quite different notions of an interface name. Including, length and
+ * renamability.
+ */
+
+/* Linux 2.2 supported a maximum of 255 interfaces. */
+/*
+ * Limitation could be removed by changing to a linked list at the cost of
+ * performance and complexity.
+ */
+#define IF_COUNT_MAX 255
+
+struct if_name_map {
+	char name[IFNAMSIZ];
+	struct netif *netif;
+	char valid;
+};
+
+extern struct if_name_map if_name_mapping[IF_COUNT_MAX];
+
+void if_name_map_init(void);
+
+/* kernel-internal */
+unsigned int if_create(struct netif *, const ip4_addr_t *, const ip4_addr_t *,
+                       const ip4_addr_t *, void *, netif_init_fn,
+                       netif_input_fn);
+unsigned int if_destroy(struct netif *);
+
+/* ABI */
+
+#endif
 
 #endif
