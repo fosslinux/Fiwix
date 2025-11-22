@@ -88,4 +88,6 @@ static int lookup_netif_ix(struct netif *netif)
 	return -1;
 }
 
+/* ioctl ABI functions */
+
 #endif

@@ -12,6 +12,7 @@
 #include <fiwix/fs_sock.h>
 #include <fiwix/net.h>
 #include <fiwix/string.h>
+#include <fiwix/ioctl.h>
 
 #ifdef CONFIG_NET
 int sockfs_open(struct inode *i, struct fd *f)
@@ -61,6 +62,31 @@ int sockfs_ioctl(struct inode *i, struct fd *f, int cmd, unsigned int arg)
 {
 	switch(cmd) {
 #ifdef CONFIG_NET_LWIP
+		case SIOCGIFNAME:
+		case SIOCGIFINDEX:
+		case SIOCGIFFLAGS:
+		case SIOCSIFFLAGS:
+		case SIOCGIFPFLAGS:
+		case SIOCSIFPFLAGS:
+		case SIOCGIFADDR:
+		case SIOCSIFADDR:
+		case SIOCDIFADDR:
+		case SIOCGIFDSTADDR:
+		case SIOCSIFDSTADDR:
+		case SIOCGIFBRDADDR:
+		case SIOCSIFBRDADDR:
+		case SIOCGIFNETMASK:
+		case SIOCSIFNETMASK:
+		case SIOCGIFMETRIC:
+		case SIOCSIFMETRIC:
+		case SIOCGIFMTU:
+		case SIOCSIFMTU:
+		case SIOCGIFHWADDR:
+		case SIOCSIFHWADDR:
+		case SIOCSIFHWBROADCAST:
+		case SIOCSIFNAME:
+		case SIOCGIFCONF:
+			return -ENOSYS;
 #endif
 		default:
 			return -EINVAL;
